@@ -1,31 +1,28 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
-import CustomCursor from "@/components/CustomCursor";
-import PageTransition from "@/components/PageTransition";
-import BootScreen from "@/components/BootScreen";
 
-const inter = Inter({ subsets: ["latin"] });
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage" });
+
+const title = "Sithija Jayasinghe, full-stack developer in Colombo";
+const description =
+  "I build web and mobile apps at Acumen Intelligence. See what I have built, what I use and where I have worked.";
 
 export const metadata: Metadata = {
-  title: "Sithija Harshana Jayasinghe | Fullstack Engineer",
-  description: "Portfolio of Sithija Harshana Jayasinghe, a Fullstack Engineer.",
+  metadataBase: new URL("https://sithijaharshana.netlify.app"),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: { title, description, url: "/", type: "website" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#ffffff" };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className={`${inter.className} bg-zinc-950 text-slate-50 antialiased`}>
-        <BootScreen />
-        <CustomCursor />
-        <PageTransition>
-          {children}
-        </PageTransition>
-      </body>
+    <html lang="en" className={bricolage.variable}>
+      <body>{children}</body>
     </html>
   );
 }
