@@ -1,42 +1,13 @@
-@import "tailwindcss";
-
-@theme {
-  --color-brand-primary: #10b981;
-  --color-brand-secondary: #047857;
-}
-
-:root {
-  --background: #09090b;
-  --foreground: #f8fafc;
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-}
-
-/* Hide default cursor globally */
-* {
-  cursor: none !important;
-}
-
-/* Custom Scrollbar Styles */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: #09090b;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #10b981;
-  border-radius: 10px;
-  box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #34d399;
-  box-shadow: 0 0 15px rgba(52, 211, 153, 0.8);
-}
+:root { --page: #fff; --ink: #000; --soft: #5c5c5c; --idle: #6f6f6f; --accent: #000; --on-accent: #fff; --line: #c4c4c4; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font-family: var(--font-bricolage), system-ui, sans-serif; font-size: 1.125rem; line-height: 1.6; color: var(--ink); background: var(--page); }
+ul { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; text-align: left; cursor: pointer; touch-action: manipulation; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:hover { color: var(--ink); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+.skip { position: absolute; left: 1.25rem; top: -5rem; z-index: 2; padding: 0.75rem 1rem; background: var(--accent); color: var(--on-accent); }
+.skip:focus { top: 0.75rem; color: var(--on-accent); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
