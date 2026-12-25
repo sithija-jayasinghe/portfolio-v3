@@ -16,6 +16,7 @@
 .email { display: inline-block; margin-top: 0.6rem; font-size: clamp(1.15rem, 4vw, 3.2rem); font-weight: 650; letter-spacing: -0.03em; overflow-wrap: anywhere; }
 .contact ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: 1.5rem; font-weight: 600; }
 @media (max-width: 760px) {
-  .top { flex-direction: column-reverse; }
+  .top { flex-direction: column; }
+  .top nav a, .contact li a, .email { display: inline-block; padding: 0.55rem 0; }
   .background { grid-template-columns: 1fr; }
 }
