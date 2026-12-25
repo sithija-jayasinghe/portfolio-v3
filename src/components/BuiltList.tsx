@@ -24,22 +24,10 @@ type Item = {
   live?: { href: string; label: string };
 };
 
-const groups: { title: string; items: Item[] }[] = [
+const groups: { title: string; small?: boolean; items: Item[] }[] = [
   {
     title: "At Acumen Intelligence",
     items: [
-      {
-        line: "A company’s contacts, kept in order",
-        name: "Company CRM",
-        text: "The system where the company keeps its contacts and tracks its targets.",
-        points: [
-          "Imports contact lists and finds people who are already saved",
-          "Gives each person access only to what their role needs",
-          "Tracks targets and results",
-        ],
-        part: "I’m one of a small team. I work on data import, removing duplicates, permissions, database changes and releases.",
-        tech: "Vue, Pinia, Node.js, Express, MySQL, Docker, Jenkins",
-      },
       {
         line: "A staff app for iPhone and Android",
         name: "Staff app",
@@ -63,18 +51,6 @@ const groups: { title: string; items: Item[] }[] = [
         ],
         part: "I built it from scratch, and proved its backups work by doing a full restore.",
         tech: "Python, Flask, SQLite, Docker",
-      },
-      {
-        line: "Design feedback, pinned in place",
-        name: "Client review portal",
-        text: "Clients review email and web page designs in one place, instead of describing changes in long email threads.",
-        points: [
-          "Clients pin comments on the exact spot they mean",
-          "New versions can be uploaded and reviewed again",
-          "Clients approve the work there, and the team gets an email",
-        ],
-        part: "I built it from scratch.",
-        tech: "React, TypeScript, Python",
       },
     ],
   },
@@ -114,17 +90,6 @@ const groups: { title: string; items: Item[] }[] = [
   {
     title: "On my own",
     items: [
-      {
-        line: "An iPhone that controls a Mac",
-        name: "mac-dock",
-        text: "Turns an iPhone on a stand into a control panel for the Mac beside it.",
-        points: ["Shows the day’s plan, pull requests and coding sessions", "Opens apps and controls volume, lock and sleep"],
-        tech: "Node.js, Express, JavaScript",
-        image: { src: "/work/mac-dock.png", width: 800, height: 370, alt: "Recording of mac-dock on an iPhone, with sample data: adding a task, allowing a request, checking pull requests and changing the volume" },
-        clip: "/work/mac-dock.mp4",
-        href: `${GITHUB}/mac-dock`,
-        link: "mac-dock on GitHub",
-      },
       {
         line: "Coding errors in plain English",
         name: "errbuddy",
@@ -167,6 +132,47 @@ const groups: { title: string; items: Item[] }[] = [
         href: `${GITHUB}/race-control`,
         link: "Race Control on GitHub",
       },
+    ],
+  },
+  {
+    title: "Also built",
+    small: true,
+    items: [
+      {
+        line: "A company’s contacts, kept in order",
+        name: "Company CRM",
+        text: "The system where the company keeps its contacts and tracks its targets.",
+        points: [
+          "Imports contact lists and finds people who are already saved",
+          "Gives each person access only to what their role needs",
+          "Tracks targets and results",
+        ],
+        part: "I’m one of a small team at Acumen Intelligence. I work on data import, removing duplicates, permissions, database changes and releases.",
+        tech: "Vue, Pinia, Node.js, Express, MySQL, Docker, Jenkins",
+      },
+      {
+        line: "Design feedback, pinned in place",
+        name: "Client review portal",
+        text: "Clients review email and web page designs in one place, instead of describing changes in long email threads.",
+        points: [
+          "Clients pin comments on the exact spot they mean",
+          "New versions can be uploaded and reviewed again",
+          "Clients approve the work there, and the team gets an email",
+        ],
+        part: "I built it from scratch at Acumen Intelligence.",
+        tech: "React, TypeScript, Python",
+      },
+      {
+        line: "An iPhone that controls a Mac",
+        name: "mac-dock",
+        text: "Turns an iPhone on a stand into a control panel for the Mac beside it.",
+        points: ["Shows the day’s plan, pull requests and coding sessions", "Opens apps and controls volume, lock and sleep"],
+        tech: "Node.js, Express, JavaScript",
+        image: { src: "/work/mac-dock.png", width: 800, height: 370, alt: "Recording of mac-dock on an iPhone, with sample data: adding a task, allowing a request, checking pull requests and changing the volume" },
+        clip: "/work/mac-dock.mp4",
+        href: `${GITHUB}/mac-dock`,
+        link: "mac-dock on GitHub",
+      },
       {
         line: "250 free parts for websites",
         name: "Shades By Jay",
@@ -183,7 +189,7 @@ const groups: { title: string; items: Item[] }[] = [
 ];
 
 /** Open to begin with on wide screens, where the details have their own space. */
-const FIRST_OPEN = "Company CRM";
+const FIRST_OPEN = "Staff app";
 const WIDE = "(min-width: 1000px)";
 const isWide = () => window.matchMedia(WIDE).matches;
 function onWideChange(callback: () => void) {
@@ -256,7 +262,7 @@ export default function BuiltList() {
   return (
     <div className={s.list}>
       {groups.map((group) => (
-        <section key={group.title} aria-label={group.title}>
+        <section key={group.title} aria-label={group.title} className={group.small ? s.small : undefined}>
           <h2>{group.title}</h2>
           <ul>
             {group.items.map((item) => {
