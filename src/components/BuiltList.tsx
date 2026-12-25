@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type PointerEvent } from "react";
+import { useRef, useState, useSyncExternalStore, type PointerEvent } from "react";
 import Clip from "./Clip";
 import s from "./BuiltList.module.css";
 
@@ -182,6 +182,16 @@ const groups: { title: string; items: Item[] }[] = [
   },
 ];
 
+/** Open to begin with on wide screens, where the details have their own space. */
+const FIRST_OPEN = "Company CRM";
+const WIDE = "(min-width: 1000px)";
+const isWide = () => window.matchMedia(WIDE).matches;
+function onWideChange(callback: () => void) {
+  const query = window.matchMedia(WIDE);
+  query.addEventListener("change", callback);
+  return () => query.removeEventListener("change", callback);
+}
+
 const HOVER_MS = 130;
 /** A little longer than the open and close transition in the CSS. */
 const MOVE_MS = 400;
@@ -192,7 +202,7 @@ const order = groups.flatMap((group) => group.items.map((item) => item.name));
  * Keep it where it was while things move, unless the person scrolls.
  */
 function holdInPlace(button: HTMLElement) {
-  if (window.matchMedia("(min-width: 1000px)").matches) return;
+  if (isWide()) return;
   const top = button.getBoundingClientRect().top;
   const start = performance.now();
   const stop = new AbortController();
@@ -208,7 +218,10 @@ function holdInPlace(button: HTMLElement) {
 }
 
 export default function BuiltList() {
-  const [open, setOpen] = useState<string | null>(groups[0].items[0].name);
+  const wide = useSyncExternalStore(onWideChange, isWide, () => false);
+  // Undefined until the person opens or closes a line.
+  const [picked, setOpen] = useState<string | null>();
+  const open = picked === undefined ? (wide ? FIRST_OPEN : null) : picked;
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // Hovering already opened this line, so the first click keeps it and the next one closes it.
   const byHover = useRef(false);
@@ -221,7 +234,7 @@ export default function BuiltList() {
   }
   // Resting on a line opens it. Moving right, towards the open details, doesn't.
   function hover(event: PointerEvent, name: string) {
-    if (event.pointerType !== "mouse" || !window.matchMedia("(min-width: 1000px)").matches) return;
+    if (event.pointerType !== "mouse" || !isWide()) return;
     if (open === name || closed.current === name) return;
     if (event.movementX > Math.abs(event.movementY)) return cancel();
     timer.current ??= setTimeout(() => {
