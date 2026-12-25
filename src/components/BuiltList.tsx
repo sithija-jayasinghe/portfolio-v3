@@ -126,11 +126,11 @@ const groups: { title: string; items: Item[] }[] = [
         line: "Coding errors in plain English",
         name: "errbuddy",
         text: "Put it in front of any command. If the command fails, it explains what went wrong, why, and how to fix it.",
-        points: ["Runs the AI on your own computer by default", "Published on npm, with a VS Code extension"],
+        points: ["Runs the AI on your own computer by default", "Published on npm as error-solution-ai-buddy, with a VS Code extension"],
         tech: "Node.js, Ollama, Gemini",
         image: { src: "/work/errbuddy.png", width: 960, height: 600, alt: "Recording of errbuddy in a terminal, explaining a JavaScript TypeError and how to fix it" },
         clip: "/work/errbuddy.mp4",
-        href: `${GITHUB}/errbuddy`,
+        href: `${GITHUB}/error-solution-ai-buddy`,
         link: "errbuddy on GitHub",
       },
       {
