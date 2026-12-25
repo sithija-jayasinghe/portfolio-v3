@@ -38,6 +38,11 @@
   .media img, .media video { width: auto; max-width: 100%; max-height: 36vh; }
   .details::before, .details::after { display: none; }
 }
+/* On a short laptop screen, keep the longest details, and their links, in view. */
+@media (min-width: 1000px) and (max-height: 860px) {
+  .panel, .panel[data-open="true"] { font-size: 1.0625rem; }
+  .media img, .media video { max-height: 27vh; }
+}
 @media (prefers-reduced-motion: reduce) {
   .list h3 { animation: none; }
   .line, .panel, .panel[data-open="true"], .media, .panel[data-open="true"] .media { transition: none; }
