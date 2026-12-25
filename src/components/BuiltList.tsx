@@ -20,6 +20,8 @@ type Item = {
   clip?: string;
   href?: string;
   link?: string;
+  /** Somewhere to try or install it. */
+  live?: { href: string; label: string };
 };
 
 const groups: { title: string; items: Item[] }[] = [
@@ -105,6 +107,7 @@ const groups: { title: string; items: Item[] }[] = [
         image: { src: "/work/dmt-timer.png", width: 1180, height: 710, alt: "Part of the app with sample details: a car transfer, and a button that starts the waiting timer" },
         href: `${GITHUB}/DMT`,
         link: "Time study app on GitHub",
+        live: { href: "https://sithija-jayasinghe.github.io/DMT/", label: "Try the time study app" },
       },
     ],
   },
@@ -132,6 +135,7 @@ const groups: { title: string; items: Item[] }[] = [
         clip: "/work/errbuddy.mp4",
         href: `${GITHUB}/error-solution-ai-buddy`,
         link: "errbuddy on GitHub",
+        live: { href: "https://www.npmjs.com/package/error-solution-ai-buddy", label: "Install from npm" },
       },
       {
         line: "Proof that a backup works",
@@ -172,6 +176,7 @@ const groups: { title: string; items: Item[] }[] = [
         image: { src: "/work/shades-by-jay.png", width: 1280, height: 800, alt: "Shades By Jay home page, with categories of website parts" },
         href: `${GITHUB}/Shades-by-Jay-UI-Library`,
         link: "Shades By Jay on GitHub",
+        live: { href: "https://sithija-jayasinghe.github.io/Shades-by-Jay-UI-Library/", label: "Browse Shades By Jay" },
       },
     ],
   },
@@ -273,7 +278,12 @@ export default function BuiltList() {
                     </ul>
                     {item.part && <p>{item.part}</p>}
                     <p className={s.tech}>Built with {item.tech}</p>
-                    {item.href && <a href={item.href}>{item.link}</a>}
+                    {item.href && (
+                      <p className={s.links}>
+                        {item.live && <a href={item.live.href}>{item.live.label}</a>}
+                        <a href={item.href}>{item.link}</a>
+                      </p>
+                    )}
                     </div>
                   </div>
                 </li>

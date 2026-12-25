@@ -23,7 +23,8 @@
 .points { list-style: disc; padding-left: 1.2rem; margin: 0.8rem 0; max-width: 54ch; }
 .points li { line-height: 1.45; padding: 0.15rem 0; }
 .panel .tech { color: var(--soft); margin-top: 0.8rem; }
-.panel a { display: inline-block; margin-top: 0.8rem; font-weight: 600; }
+.links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.5rem; margin-top: 0.8rem; }
+.panel a { font-weight: 600; }
 @media (min-width: 1000px) {
   .list { min-height: 41rem; }
   .list section { width: 49%; }
