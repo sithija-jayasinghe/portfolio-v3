@@ -26,10 +26,34 @@ type Item = {
   live?: { href: string; label: string };
 };
 
-const groups: { title: string; small?: boolean; items: Item[] }[] = [
+const groups: { title: string; items: Item[] }[] = [
   {
     title: "At Acumen Intelligence",
     items: [
+      {
+        line: "A company’s contacts, kept in order",
+        name: "Company CRM",
+        text: "The system where the company keeps its contacts and tracks its targets.",
+        points: [
+          "Imports contact lists and finds people who are already saved",
+          "Gives each person access only to what their role needs",
+          "Tracks targets and results",
+        ],
+        part: "I’m one of a small team. I work on data import, removing duplicates, permissions, database changes and releases.",
+        tech: "Vue, Pinia, Node.js, Express, MySQL, Docker, Jenkins",
+      },
+      {
+        line: "Design feedback, pinned in place",
+        name: "Client review portal",
+        text: "Clients review email and web page designs in one place, instead of describing changes in long email threads.",
+        points: [
+          "Clients pin comments on the exact spot they mean",
+          "New versions can be uploaded and reviewed again",
+          "Clients approve the work there, and the team gets an email",
+        ],
+        part: "I built it from scratch.",
+        tech: "React, TypeScript, Python",
+      },
       {
         line: "A staff app for iPhone and Android",
         name: "Staff app",
@@ -94,16 +118,19 @@ const groups: { title: string; small?: boolean; items: Item[] }[] = [
     title: "On my own",
     items: [
       {
-        line: "Coding errors in plain English",
-        name: "errbuddy",
-        text: "Put it in front of any command. If the command fails, it explains what went wrong, why, and how to fix it.",
-        points: ["Runs the AI on your own computer by default", "Published on npm as error-solution-ai-buddy, with a VS Code extension"],
-        tech: "Node.js, Ollama, Gemini",
-        image: { src: "/work/errbuddy.png", width: 960, height: 600, alt: "Recording of errbuddy in a terminal, explaining a JavaScript TypeError and how to fix it" },
-        clip: "/work/errbuddy.mp4",
-        href: `${GITHUB}/error-solution-ai-buddy`,
-        link: "errbuddy on GitHub",
-        live: { href: "https://www.npmjs.com/package/error-solution-ai-buddy", label: "Install from npm" },
+        line: "House rules for AI coding agents",
+        name: "Race Control",
+        text: "When a whole team uses AI coding agents, nobody sees everything the agents do. Race Control gives the team lead that view.",
+        points: [
+          "Shows every agent’s work live",
+          "Blocks actions the team has ruled out, such as editing secret settings",
+          "Holds risky actions until the lead approves them, even from a phone",
+          "Warns when two agents are changing the same file",
+        ],
+        part: "It’s still in development.",
+        tech: "TypeScript, Fastify, WebSockets, React, PostgreSQL",
+        href: `${GITHUB}/race-control`,
+        link: "Race Control on GitHub",
       },
       {
         line: "Proof that a backup works",
@@ -121,51 +148,6 @@ const groups: { title: string; small?: boolean; items: Item[] }[] = [
         link: "Recoverproof on GitHub",
       },
       {
-        line: "House rules for AI coding agents",
-        name: "Race Control",
-        text: "When a whole team uses AI coding agents, nobody sees everything the agents do. Race Control gives the team lead that view.",
-        points: [
-          "Shows every agent’s work live",
-          "Blocks actions the team has ruled out, such as editing secret settings",
-          "Holds risky actions until the lead approves them, even from a phone",
-          "Warns when two agents are changing the same file",
-        ],
-        part: "It’s still in development.",
-        tech: "TypeScript, Fastify, WebSockets, React, PostgreSQL",
-        href: `${GITHUB}/race-control`,
-        link: "Race Control on GitHub",
-      },
-    ],
-  },
-  {
-    title: "Also built",
-    small: true,
-    items: [
-      {
-        line: "A company’s contacts, kept in order",
-        name: "Company CRM",
-        text: "The system where the company keeps its contacts and tracks its targets.",
-        points: [
-          "Imports contact lists and finds people who are already saved",
-          "Gives each person access only to what their role needs",
-          "Tracks targets and results",
-        ],
-        part: "I’m one of a small team at Acumen Intelligence. I work on data import, removing duplicates, permissions, database changes and releases.",
-        tech: "Vue, Pinia, Node.js, Express, MySQL, Docker, Jenkins",
-      },
-      {
-        line: "Design feedback, pinned in place",
-        name: "Client review portal",
-        text: "Clients review email and web page designs in one place, instead of describing changes in long email threads.",
-        points: [
-          "Clients pin comments on the exact spot they mean",
-          "New versions can be uploaded and reviewed again",
-          "Clients approve the work there, and the team gets an email",
-        ],
-        part: "I built it from scratch at Acumen Intelligence.",
-        tech: "React, TypeScript, Python",
-      },
-      {
         line: "An iPhone that controls a Mac",
         name: "mac-dock",
         text: "Turns an iPhone on a stand into a control panel for the Mac beside it.",
@@ -175,6 +157,18 @@ const groups: { title: string; small?: boolean; items: Item[] }[] = [
         clip: "/work/mac-dock.mp4",
         href: `${GITHUB}/mac-dock`,
         link: "mac-dock on GitHub",
+      },
+      {
+        line: "Coding errors in plain English",
+        name: "errbuddy",
+        text: "Put it in front of any command. If the command fails, it explains what went wrong, why, and how to fix it.",
+        points: ["Runs the AI on your own computer by default", "Published on npm as error-solution-ai-buddy, with a VS Code extension"],
+        tech: "Node.js, Ollama, Gemini",
+        image: { src: "/work/errbuddy.png", width: 960, height: 600, alt: "Recording of errbuddy in a terminal, explaining a JavaScript TypeError and how to fix it" },
+        clip: "/work/errbuddy.mp4",
+        href: `${GITHUB}/error-solution-ai-buddy`,
+        link: "errbuddy on GitHub",
+        live: { href: "https://www.npmjs.com/package/error-solution-ai-buddy", label: "Install from npm" },
       },
       {
         line: "250 free parts for websites",
@@ -192,7 +186,7 @@ const groups: { title: string; small?: boolean; items: Item[] }[] = [
 ];
 
 /** Open to begin with on wide screens, where the details have their own space. */
-const FIRST_OPEN = "errbuddy";
+const FIRST_OPEN = "mac-dock";
 const WIDE = "(min-width: 1000px)";
 const isWide = () => window.matchMedia(WIDE).matches;
 function onWideChange(callback: () => void) {
@@ -265,7 +259,7 @@ export default function BuiltList() {
   return (
     <div className={s.list}>
       {groups.map((group) => (
-        <section key={group.title} aria-label={group.title} className={group.small ? s.small : undefined}>
+        <section key={group.title} aria-label={group.title}>
           <h2>{group.title}</h2>
           <ul>
             {group.items.map((item) => {
