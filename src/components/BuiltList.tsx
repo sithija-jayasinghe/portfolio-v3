@@ -192,7 +192,7 @@ const groups: { title: string; small?: boolean; items: Item[] }[] = [
 ];
 
 /** Open to begin with on wide screens, where the details have their own space. */
-const FIRST_OPEN = "Staff app";
+const FIRST_OPEN = "errbuddy";
 const WIDE = "(min-width: 1000px)";
 const isWide = () => window.matchMedia(WIDE).matches;
 function onWideChange(callback: () => void) {
