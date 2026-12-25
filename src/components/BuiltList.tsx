@@ -10,6 +10,8 @@ const GITHUB = "https://github.com/sithija-jayasinghe";
 type Item = {
   line: string;
   name: string;
+  /** A shorter name for the list. */
+  shortName?: string;
   text: string;
   points: string[];
   part?: string;
@@ -72,6 +74,7 @@ const groups: { title: string; small?: boolean; items: Item[] }[] = [
       {
         line: "Waiting times at a government office",
         name: "Department of Motor Traffic time study",
+        shortName: "DMT app",
         text: "Guides people through the seven steps of transferring a vehicle, and times each one to find the delays. Made to replace timing on paper.",
         points: [
           "Times the wait and the service separately at every counter",
@@ -280,7 +283,7 @@ export default function BuiltList() {
                       onPointerLeave={() => { cancel(); closed.current = null; }}
                       onClick={(e) => pick(e.currentTarget, item.name)}
                     >
-                      {item.line}
+                      {item.line} <span className={s.tag}>{item.shortName ?? item.name}</span>
                     </button>
                   </h3>
                   <div id={id} className={s.panel} data-open={isOpen} inert={!isOpen}>
