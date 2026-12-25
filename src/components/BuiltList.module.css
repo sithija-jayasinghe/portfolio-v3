@@ -31,7 +31,7 @@
 @media (min-width: 1000px) {
   .list { min-height: 41rem; }
   .list section { width: 49%; }
-  .line { font-size: clamp(1.25rem, 2.05vw, 2rem); }
+  .line { font-size: clamp(1.25rem, 2.05vw, 1.8rem); }
   .tag { display: inline; margin-left: 0.3rem; font-size: clamp(0.95rem, 1.3vw, 1.125rem); white-space: nowrap; }
   .small .line { font-size: 1.1875rem; padding: 0.15rem 0; }
   .panel, .panel[data-open="true"] { position: absolute; right: 0; top: 0; bottom: -6rem; width: 46%; display: block; pointer-events: none; font-size: 1.1875rem; }
