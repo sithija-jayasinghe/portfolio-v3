@@ -35,7 +35,8 @@ export default function Clip({ src, poster, width, height, alt, active }: Props)
       <video
         ref={video}
         src={src}
-        poster={poster}
+        // Browsers fetch a poster even when the video is hidden, so wait until it is needed.
+        poster={active ? poster : undefined}
         width={width}
         height={height}
         aria-label={alt}
