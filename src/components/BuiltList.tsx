@@ -186,7 +186,7 @@ const groups: { title: string; items: Item[] }[] = [
 ];
 
 /** Open to begin with on wide screens, where the details have their own space. */
-const FIRST_OPEN = "errbuddy";
+const FIRST_OPEN = "mac-dock";
 const WIDE = "(min-width: 1000px)";
 const isWide = () => window.matchMedia(WIDE).matches;
 function onWideChange(callback: () => void) {
