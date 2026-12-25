@@ -145,6 +145,8 @@ const groups: { title: string; items: Item[] }[] = [
         ],
         part: "It’s an early version. It supports SQLite databases, and testing a whole app needs Linux.",
         tech: "Go, Docker, SQLite, Litestream",
+        image: { src: "/work/recoverproof.png", width: 960, height: 420, alt: "Recording of Recoverproof in a terminal, with sample data: a backup script reports success, but the check fails because the backup is old and missing orders. After the script is fixed, all nine checks pass" },
+        clip: "/work/recoverproof.mp4",
         href: `${GITHUB}/recoverproof`,
         link: "Recoverproof on GitHub",
       },
