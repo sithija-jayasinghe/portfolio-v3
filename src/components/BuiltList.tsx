@@ -129,6 +129,7 @@ const groups: { title: string; items: Item[] }[] = [
         ],
         part: "It’s still in development.",
         tech: "TypeScript, Fastify, WebSockets, React, PostgreSQL",
+        image: { src: "/work/race-control.jpg", width: 1280, height: 800, alt: "Race Control’s live view with sample data: five developers’ agents on a map, a yellow flag for two of them in the same file, and a database change waiting for approval" },
         href: `${GITHUB}/race-control`,
         link: "Race Control on GitHub",
       },

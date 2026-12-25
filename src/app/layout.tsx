@@ -6,7 +6,7 @@ const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-br
 
 const title = "Sithija Jayasinghe, full-stack developer in Colombo";
 const description =
-  "I build web and mobile apps at Acumen Intelligence. See what I have built, what I use and where I have worked.";
+  "I build web and mobile apps at Acumen Intelligence. See what I have built, and where I have worked and studied.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sithijaharshana.netlify.app"),
