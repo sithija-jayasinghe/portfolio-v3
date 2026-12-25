@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type PointerEvent } from "react";
+import { useRef, useState, useSyncExternalStore, type PointerEvent } from "react";
 import Clip from "./Clip";
 import s from "./BuiltList.module.css";
 
@@ -10,6 +10,8 @@ const GITHUB = "https://github.com/sithija-jayasinghe";
 type Item = {
   line: string;
   name: string;
+  /** A shorter name for the list. */
+  shortName?: string;
   text: string;
   points: string[];
   part?: string;
@@ -24,22 +26,10 @@ type Item = {
   live?: { href: string; label: string };
 };
 
-const groups: { title: string; items: Item[] }[] = [
+const groups: { title: string; small?: boolean; items: Item[] }[] = [
   {
     title: "At Acumen Intelligence",
     items: [
-      {
-        line: "A company’s contacts, kept in order",
-        name: "Company CRM",
-        text: "The system where the company keeps its contacts and tracks its targets.",
-        points: [
-          "Imports contact lists and finds people who are already saved",
-          "Gives each person access only to what their role needs",
-          "Tracks targets and results",
-        ],
-        part: "I’m one of a small team. I work on data import, removing duplicates, permissions, database changes and releases.",
-        tech: "Vue, Pinia, Node.js, Express, MySQL, Docker, Jenkins",
-      },
       {
         line: "A staff app for iPhone and Android",
         name: "Staff app",
@@ -64,18 +54,6 @@ const groups: { title: string; items: Item[] }[] = [
         part: "I built it from scratch, and proved its backups work by doing a full restore.",
         tech: "Python, Flask, SQLite, Docker",
       },
-      {
-        line: "Design feedback, pinned in place",
-        name: "Client review portal",
-        text: "Clients review email and web page designs in one place, instead of describing changes in long email threads.",
-        points: [
-          "Clients pin comments on the exact spot they mean",
-          "New versions can be uploaded and reviewed again",
-          "Clients approve the work there, and the team gets an email",
-        ],
-        part: "I built it from scratch.",
-        tech: "React, TypeScript, Python",
-      },
     ],
   },
   {
@@ -96,6 +74,7 @@ const groups: { title: string; items: Item[] }[] = [
       {
         line: "Waiting times at a government office",
         name: "Department of Motor Traffic time study",
+        shortName: "DMT app",
         text: "Guides people through the seven steps of transferring a vehicle, and times each one to find the delays. Made to replace timing on paper.",
         points: [
           "Times the wait and the service separately at every counter",
@@ -114,17 +93,6 @@ const groups: { title: string; items: Item[] }[] = [
   {
     title: "On my own",
     items: [
-      {
-        line: "An iPhone that controls a Mac",
-        name: "mac-dock",
-        text: "Turns an iPhone on a stand into a control panel for the Mac beside it.",
-        points: ["Shows the day’s plan, pull requests and coding sessions", "Opens apps and controls volume, lock and sleep"],
-        tech: "Node.js, Express, JavaScript",
-        image: { src: "/work/mac-dock.png", width: 800, height: 370, alt: "Recording of mac-dock on an iPhone, with sample data: adding a task, allowing a request, checking pull requests and changing the volume" },
-        clip: "/work/mac-dock.mp4",
-        href: `${GITHUB}/mac-dock`,
-        link: "mac-dock on GitHub",
-      },
       {
         line: "Coding errors in plain English",
         name: "errbuddy",
@@ -167,6 +135,47 @@ const groups: { title: string; items: Item[] }[] = [
         href: `${GITHUB}/race-control`,
         link: "Race Control on GitHub",
       },
+    ],
+  },
+  {
+    title: "Also built",
+    small: true,
+    items: [
+      {
+        line: "A company’s contacts, kept in order",
+        name: "Company CRM",
+        text: "The system where the company keeps its contacts and tracks its targets.",
+        points: [
+          "Imports contact lists and finds people who are already saved",
+          "Gives each person access only to what their role needs",
+          "Tracks targets and results",
+        ],
+        part: "I’m one of a small team at Acumen Intelligence. I work on data import, removing duplicates, permissions, database changes and releases.",
+        tech: "Vue, Pinia, Node.js, Express, MySQL, Docker, Jenkins",
+      },
+      {
+        line: "Design feedback, pinned in place",
+        name: "Client review portal",
+        text: "Clients review email and web page designs in one place, instead of describing changes in long email threads.",
+        points: [
+          "Clients pin comments on the exact spot they mean",
+          "New versions can be uploaded and reviewed again",
+          "Clients approve the work there, and the team gets an email",
+        ],
+        part: "I built it from scratch at Acumen Intelligence.",
+        tech: "React, TypeScript, Python",
+      },
+      {
+        line: "An iPhone that controls a Mac",
+        name: "mac-dock",
+        text: "Turns an iPhone on a stand into a control panel for the Mac beside it.",
+        points: ["Shows the day’s plan, pull requests and coding sessions", "Opens apps and controls volume, lock and sleep"],
+        tech: "Node.js, Express, JavaScript",
+        image: { src: "/work/mac-dock.png", width: 800, height: 370, alt: "Recording of mac-dock on an iPhone, with sample data: adding a task, allowing a request, checking pull requests and changing the volume" },
+        clip: "/work/mac-dock.mp4",
+        href: `${GITHUB}/mac-dock`,
+        link: "mac-dock on GitHub",
+      },
       {
         line: "250 free parts for websites",
         name: "Shades By Jay",
@@ -182,6 +191,16 @@ const groups: { title: string; items: Item[] }[] = [
   },
 ];
 
+/** Open to begin with on wide screens, where the details have their own space. */
+const FIRST_OPEN = "errbuddy";
+const WIDE = "(min-width: 1000px)";
+const isWide = () => window.matchMedia(WIDE).matches;
+function onWideChange(callback: () => void) {
+  const query = window.matchMedia(WIDE);
+  query.addEventListener("change", callback);
+  return () => query.removeEventListener("change", callback);
+}
+
 const HOVER_MS = 130;
 /** A little longer than the open and close transition in the CSS. */
 const MOVE_MS = 400;
@@ -192,7 +211,7 @@ const order = groups.flatMap((group) => group.items.map((item) => item.name));
  * Keep it where it was while things move, unless the person scrolls.
  */
 function holdInPlace(button: HTMLElement) {
-  if (window.matchMedia("(min-width: 1000px)").matches) return;
+  if (isWide()) return;
   const top = button.getBoundingClientRect().top;
   const start = performance.now();
   const stop = new AbortController();
@@ -208,7 +227,10 @@ function holdInPlace(button: HTMLElement) {
 }
 
 export default function BuiltList() {
-  const [open, setOpen] = useState<string | null>(groups[0].items[0].name);
+  const wide = useSyncExternalStore(onWideChange, isWide, () => false);
+  // Undefined until the person opens or closes a line.
+  const [picked, setOpen] = useState<string | null>();
+  const open = picked === undefined ? (wide ? FIRST_OPEN : null) : picked;
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // Hovering already opened this line, so the first click keeps it and the next one closes it.
   const byHover = useRef(false);
@@ -221,7 +243,7 @@ export default function BuiltList() {
   }
   // Resting on a line opens it. Moving right, towards the open details, doesn't.
   function hover(event: PointerEvent, name: string) {
-    if (event.pointerType !== "mouse" || !window.matchMedia("(min-width: 1000px)").matches) return;
+    if (event.pointerType !== "mouse" || !isWide()) return;
     if (open === name || closed.current === name) return;
     if (event.movementX > Math.abs(event.movementY)) return cancel();
     timer.current ??= setTimeout(() => {
@@ -243,7 +265,7 @@ export default function BuiltList() {
   return (
     <div className={s.list}>
       {groups.map((group) => (
-        <section key={group.title} aria-label={group.title}>
+        <section key={group.title} aria-label={group.title} className={group.small ? s.small : undefined}>
           <h2>{group.title}</h2>
           <ul>
             {group.items.map((item) => {
@@ -261,7 +283,7 @@ export default function BuiltList() {
                       onPointerLeave={() => { cancel(); closed.current = null; }}
                       onClick={(e) => pick(e.currentTarget, item.name)}
                     >
-                      {item.line}
+                      {item.line} <span className={s.tag}>{item.shortName ?? item.name}</span>
                     </button>
                   </h3>
                   <div id={id} className={s.panel} data-open={isOpen} inert={!isOpen}>

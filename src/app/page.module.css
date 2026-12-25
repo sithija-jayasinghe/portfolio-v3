@@ -1,19 +1,19 @@
 .page { width: min(100% - 2 * clamp(1.25rem, 4.5vw, 4.5rem), 80rem); margin-inline: auto; }
 .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem 3rem; padding: clamp(1.25rem, 3vw, 2.25rem) 0 clamp(1.75rem, 4vw, 3rem); }
-.top h1 { font-size: 1.35rem; font-weight: 700; line-height: 1.3; }
+.top h1 { font-size: clamp(2.3rem, 4vw, 3.2rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 0.5rem; }
 .top p { font-size: 1.2rem; line-height: 1.45; max-width: 54ch; text-wrap: pretty; }
 .top nav { display: flex; gap: 1.5rem; }
 .top nav a { color: var(--ink); font-weight: 600; text-decoration: none; padding: 0.2rem 0; }
 .top nav a:hover { color: var(--accent); text-decoration: underline; }
 .background { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem clamp(2rem, 6vw, 5rem); padding-top: clamp(4.5rem, 10vw, 9rem); }
 .page h2 { text-wrap: balance; }
-.background h2, .contact h2 { font-size: clamp(1.9rem, 4vw, 3.2rem); font-weight: 650; line-height: 1.08; letter-spacing: -0.03em; }
+.background h2, .contact h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 650; line-height: 1.08; letter-spacing: -0.03em; }
 .background li { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding: 0.7rem 0; }
 .background li:first-child { padding-top: 0.3rem; }
 .background span { color: var(--soft); }
 .background b { display: block; }
 .contact { padding: clamp(4.5rem, 10vw, 9rem) 0 clamp(3rem, 6vw, 5rem); }
-.email { display: inline-block; margin-top: 0.6rem; font-size: clamp(1.15rem, 4vw, 3.2rem); font-weight: 650; letter-spacing: -0.03em; overflow-wrap: anywhere; }
+.email { display: inline-block; margin-top: 0.6rem; font-size: clamp(1.15rem, 2.4vw, 2rem); font-weight: 650; letter-spacing: -0.03em; overflow-wrap: anywhere; }
 .contact ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: 1.5rem; font-weight: 600; }
 @media (max-width: 760px) {
   .top { flex-direction: column; }
