@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "race-control": {
+      "type": "http",
+      "url": "https://race-control.onrender.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${RACE_CONTROL_TOKEN}"
+      }
+    }
+  }
+}
